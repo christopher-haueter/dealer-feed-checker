@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dealer feed checker</title>
+<meta name="description" content="Work sample: match a messy dealer file to a listing spec, see its problems, and approve changes before anything is imported.">
+<!-- connect-src 'none' stops the page from sending anything anywhere, so a loaded file cannot leave it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Narrow:wght@600;700&display=swap">
+<style>/*STYLES*/</style>
+</head>
+<body>
+<header class="band">
+  <div>
+    <h1>Dealer feed checker</h1>
+    <p>Match a dealer's file to the listing fields, see what's wrong, and approve it before any car goes live.</p>
+  </div>
+  <p id="notice"><strong>Work sample.</strong> The dealer, cars and links are made up. Built with AI coding agents.</p>
+</header>
+<main>
+  <section class="band" id="top" aria-label="Choose a file">
+    <div id="picker" role="group" aria-label="Files from one dealer"></div>
+    <div id="own">
+      <label class="file">Open your own CSV<input id="file" type="file" accept=".csv,.tsv,.txt,text/csv"></label>
+      <small>Read in this browser only. It is never uploaded.</small>
+    </div>
+    <p id="file-error" role="alert" hidden></p>
+    <div id="verdict">
+      <div id="message" role="status" tabindex="-1"></div>
+      <div class="actions" id="actions">
+        <button type="button" id="approve" class="go"></button>
+        <button type="button" id="reject">Keep it stopped</button>
+        <button type="button" id="undo">Undo</button>
+      </div>
+    </div>
+    <ul id="changes"></ul>
+  </section>
+
+  <section class="band" id="sheet-band" aria-label="The dealer's file">
+    <div class="head">
+      <h2 id="sheet-title"></h2>
+      <p id="key"><span class="fix">Dealer must fix</span> <span class="cleaned">Cleaned automatically</span> <span class="look">Worth a look</span></p>
+    </div>
+    <p id="file-notes"></p>
+    <div id="fixed"></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="File contents, scrolls sideways"><table id="sheet"><thead></thead><tbody></tbody></table></div>
+    <p id="more"></p>
+  </section>
+
+  <section class="band" id="lower">
+    <div>
+      <div class="head">
+        <h2>What to tell the dealer</h2>
+        <button type="button" id="copy-list">Copy the list</button>
+      </div>
+      <ol id="problems"></ol>
+      <p id="no-problems">Nothing for the dealer to fix in this file.</p>
+    </div>
+    <div>
+      <div class="head">
+        <h2>Cars that are live</h2>
+        <button type="button" id="copy-csv">Copy as clean CSV</button>
+      </div>
+      <p id="live-note"></p>
+      <ul id="live"></ul>
+      <p id="copied" role="status"></p>
+    </div>
+  </section>
+</main>
+<footer class="band">
+  <p>Column names are matched by plain rules. Where a name isn't in the rules, the suggestion was written by Claude in advance, and it's marked. The page makes no live AI calls. A changed file is spotted by comparing the values for the same cars, which isn't AI either.</p>
+</footer>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
